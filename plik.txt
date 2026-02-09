@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Walentynka?</title>
+  <style>
+    :root { --bg1:#ff4d6d; --bg2:#ff8fab; --card:#ffffff; --text:#1f2937; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+      padding: 24px;
+    }
+    .card {
+      width: min(520px, 100%); background: var(--card);
+      border-radius: 22px; padding: 28px 22px; text-align: center;
+      box-shadow: 0 18px 60px rgba(0,0,0,.22);
+    }
+    h1 { margin: 8px 0 10px; font-size: 30px; color: var(--text); }
+    p { margin: 0 0 18px; color: #6b7280; }
+    .buttons { display:flex; gap:14px; justify-content:center; margin-top: 10px; flex-wrap: wrap; }
+    button {
+      border: 0; padding: 14px 22px; border-radius: 14px;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+    }
+    button:active { transform: scale(.98); }
+    #yes {
+      background: #22c55e; color: white; box-shadow: 0 10px 22px rgba(34,197,94,.35);
+    }
+    #no {
+      background: #f3f4f6; color: #111827; box-shadow: 0 10px 22px rgba(0,0,0,.08);
+      position: relative;
+    }
+    .result {
+      margin-top: 18px; padding: 14px 12px; border-radius: 14px;
+      background: #fff1f2; color: #9f1239; font-weight: 700; display: none;
+    }
+    .heart { font-size: 44px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.18)); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart">💘</div>
+    <h1>Czy będziesz moją walentynką?</h1>
+    <p>Kliknij odpowiedź 🙂</p>
+
+    <div class="buttons">
+      <button id="yes">Tak</button>
+      <button id="no">Nie</button>
+    </div>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const result = document.getElementById("result");
+
+    yesBtn.addEventListener("click", () => {
+      result.style.display = "block";
+      result.textContent = "Jupi! ❤️ Widzimy się na randce!";
+      noBtn.disabled = true;
+      yesBtn.disabled = true;
+    });
+
+    // „Uciekający” przycisk NIE (dla efektu)
+    function moveNoButton() {
+      const padding = 16;
+      const card = document.querySelector(".card");
+      const rect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = rect.width - btnRect.width - padding;
+      const maxY = rect.height - btnRect.height - padding;
+
+      const x = Math.max(padding, Math.floor(Math.random() * maxX));
+      const y = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", () => {
+      // jeśli jednak kliknie na mobile
+      result.style.display = "block";
+      result.textContent = "Oj… spróbuj jeszcze raz 😅";
+      moveNoButton();
+    });
+  </script>
+</body>
+</html>
